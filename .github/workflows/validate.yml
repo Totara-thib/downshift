@@ -10,6 +10,8 @@ on:
       - 'alpha'
       - '!all-contributors/**'
   pull_request: {}
+permissions:
+  contents: read
 jobs:
   main:
     # ignore all-contributors PRs
@@ -18,6 +20,9 @@ jobs:
       matrix:
         node: [22, 24, 26]
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write # to cancel previous runs
     steps:
       - name: 🛑 Cancel Previous Runs
         uses: styfle/cancel-workflow-action@0.12.1
@@ -100,6 +105,11 @@ jobs:
   release:
     needs: [main, react-18]
     runs-on: ubuntu-latest
+    permissions:
+      actions: write # to cancel previous runs
+      contents: write # to push the tag and create the GitHub release
+      issues: write # to comment on released issues
+      pull-requests: write # to comment on and label released pull requests
     if:
       ${{ github.repository == 'downshift-js/downshift' &&
       contains('refs/heads/master,refs/heads/beta,refs/heads/next,refs/heads/alpha',
