@@ -50,6 +50,11 @@ When we receive a pull request, a GitHub Actions build is kicked off
 automatically (see `.github/workflows/validate.yml` for what runs in the build).
 We avoid merging anything that breaks the build.
 
+The actions of that workflow are locked in `.github/workflows/actions.lock`.
+After changing a `uses:` line, run `gh actions-lock` and commit the lockfile
+with it, otherwise the job fails. It is a GitHub CLI extension, installed once
+with `gh extension install github/gh-actions-lock`.
+
 Please review PRs and focus on the code rather than the individual. You never
 know when this is someone's first ever PR and we want their experience to be as
 positive as possible, so be uplifting and constructive.
